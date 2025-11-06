@@ -1,0 +1,396 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".RegisterActivity">
+
+    <ImageView
+        android:id="@+id/iv_background"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/register"
+        android:scaleType="centerCrop"
+        android:contentDescription="背景图片"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/btn_back"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_back"
+        android:contentDescription="返回"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <RelativeLayout
+        android:id="@+id/rl_username"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        app:layout_constraintBottom_toTopOf="@+id/rl_phone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintVertical_bias="0.3">
+
+        <EditText
+            android:id="@+id/et_username"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="请输入用户名"
+            android:textAlignment="center"
+            android:inputType="text"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp"
+            android:background="@drawable/round_edittext" />
+
+        <ImageButton
+            android:id="@+id/btn_clear_username"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_clear"
+            android:visibility="gone"
+            android:contentDescription="清除用户名" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_phone"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toTopOf="@+id/rl_password"
+        app:layout_constraintEnd_toEndOf="@+id/rl_username"
+        app:layout_constraintStart_toStartOf="@+id/rl_username"
+        app:layout_constraintTop_toBottomOf="@+id/rl_username">
+
+        <EditText
+            android:id="@+id/et_phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="请输入手机号"
+            android:textAlignment="center"
+            android:inputType="phone"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp"
+            android:background="@drawable/round_edittext" />
+
+        <ImageButton
+            android:id="@+id/btn_clear_phone"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_clear"
+            android:visibility="gone"
+            android:contentDescription="清除手机号" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_password"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toTopOf="@+id/rl_confirm_password"
+        app:layout_constraintEnd_toEndOf="@+id/rl_phone"
+        app:layout_constraintStart_toStartOf="@+id/rl_phone"
+        app:layout_constraintTop_toBottomOf="@+id/rl_phone">
+
+        <EditText
+            android:id="@+id/et_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="请输入密码"
+            android:textAlignment="center"
+            android:inputType="textPassword"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp"
+            android:background="@drawable/round_edittext" />
+
+        <ImageButton
+            android:id="@+id/btn_show_password"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_visibility"
+            android:visibility="gone"
+            android:contentDescription="显示密码" />
+
+        <ImageButton
+            android:id="@+id/btn_clear_password"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_clear"
+            android:visibility="gone"
+            android:contentDescription="清除密码" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/rl_confirm_password"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/rl_password"
+        app:layout_constraintStart_toStartOf="@+id/rl_password"
+        app:layout_constraintTop_toBottomOf="@+id/rl_password"
+        app:layout_constraintVertical_bias="0.0">
+
+        <EditText
+            android:id="@+id/et_confirm_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="请确认密码"
+            android:textAlignment="center"
+            android:inputType="textPassword"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp"
+            android:background="@drawable/round_edittext" />
+
+        <ImageButton
+            android:id="@+id/btn_show_confirm_password"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_visibility"
+            android:visibility="gone"
+            android:contentDescription="显示确认密码" />
+
+        <ImageButton
+            android:id="@+id/btn_clear_confirm_password"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_clear"
+            android:visibility="gone"
+            android:contentDescription="清除确认密码" />
+
+    </RelativeLayout>
+
+    <RadioGroup
+        android:id="@+id/rg_user_type"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintEnd_toEndOf="@+id/rl_confirm_password"
+        app:layout_constraintStart_toStartOf="@+id/rl_confirm_password"
+        app:layout_constraintTop_toBottomOf="@+id/rl_confirm_password">
+
+        <RadioButton
+            android:id="@+id/rb_personal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="30dp"
+            android:text="个人用户"
+            android:textSize="14sp"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rb_business"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="企业用户"
+            android:textSize="14sp" />
+
+    </RadioGroup>
+
+
+    <Button
+        android:id="@+id/btn_register"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:text="注册"
+        android:textSize="16sp"
+        android:padding="12dp"
+        android:backgroundTint="@color/button_color_selector"
+        android:enabled="true"
+        app:layout_constraintEnd_toEndOf="@+id/rl_confirm_password"
+        app:layout_constraintStart_toStartOf="@+id/rl_confirm_password"
+        app:layout_constraintTop_toBottomOf="@+id/rg_user_type"
+        />
+
+
+    <CheckBox
+        android:id="@+id/cb_agreement"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:checked="true"
+        android:text="已阅读并同意服务协议和隐私保护指引"
+        android:textSize="14sp"
+        android:textColor="#666666"
+        android:gravity="center_vertical"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        app:layout_constraintEnd_toEndOf="@+id/btn_register"
+        app:layout_constraintStart_toStartOf="@+id/btn_register"
+        app:layout_constraintTop_toBottomOf="@+id/btn_register" />
+
+
+    <LinearLayout
+        android:id="@+id/ll_bottom_buttons"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="0dp"
+        android:layout_marginBottom="24dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="40dp"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_qq_register"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/circle_button_background"
+                android:src="@drawable/ic_qq"
+                android:contentDescription="QQ注册" />
+
+            <TextView
+                android:id="@+id/tv_qq_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="QQ注册"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="40dp"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_wechat_register"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/circle_button_background"
+                android:src="@drawable/ic_wechat"
+                android:contentDescription="微信注册" />
+
+            <TextView
+                android:id="@+id/tv_wechat_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="微信注册"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="40dp"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_register_icon"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/circle_button_background"
+                android:src="@drawable/ic_email"
+                android:contentDescription="邮箱注册" />
+
+            <TextView
+                android:id="@+id/tv_email_register_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="邮箱注册"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/btn_more"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/circle_button_background"
+                android:src="@drawable/ic_more"
+                android:contentDescription="更多" />
+
+            <TextView
+                android:id="@+id/tv_more_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="更多"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:gravity="center" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

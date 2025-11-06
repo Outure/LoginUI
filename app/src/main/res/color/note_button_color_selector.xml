@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 按下变浅色 -->
+    <item android:color="#E8C4E1" android:state_pressed="true" />
+    <!-- 默认亮起 -->
+    <item android:color="#CA6ABA" />
+</selector>
+

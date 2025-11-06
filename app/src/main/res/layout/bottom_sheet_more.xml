@@ -1,0 +1,18 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bottom_sheet_container_background"
+    android:padding="0dp">
+
+    <ListView
+        android:id="@+id/list_more"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:dividerHeight="1dp"
+        android:background="@drawable/listview_rounded_background"
+        android:padding="0dp"/>
+
+</LinearLayout>

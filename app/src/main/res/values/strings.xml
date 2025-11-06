@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">LoginUI</string>
+    <string name="font_settings_title">字体设置</string>
+    <string name="font_size_label">字体大小</string>
+    <string name="font_preview_text">这是预览文字。</string>
+    <string name="save">保存</string>
+    <string name="save_success">保存成功</string>
+    <string name="back">返回</string>
+    <string name="reset_to_standard">重置为标准</string>
+    <string name="standard_label">标准</string>
+    <string name="save_confirm_message">是否保存所选字体大小？</string>
+    <string name="small_label">小</string>
+    <string name="large_label">大</string>
+    <string name="font_color_label">字体颜色</string>
+    <string name="label_r">R</string>
+    <string name="label_g">G</string>
+    <string name="label_b">B</string>
+    <string name="label_zero">0</string>
+    <string name="unread_count_text">3</string>
+
+    <!-- Database screen strings -->
+    <string name="db_title">数据库管理</string>
+    <string name="hint_username">用户名</string>
+    <string name="hint_password">密码</string>
+    <string name="btn_add">添加</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_update">更新</string>
+    <string name="users_list">用户列表</string>
+    <string name="btn_refresh">刷新</string>
+    <string name="users_empty">用户将在此处列出。</string>
+    <string name="input_password">输入密码</string>
+    <string name="ok">确定</string>
+    <string name="cancel">取消</string>
+    <string name="password_empty">密码不能为空</string>
+    <string name="user_exists">用户名已存在</string>
+    <string name="user_added">用户已添加</string>
+    <string name="user_deleted">用户已删除</string>
+    <string name="user_updated">用户已更新</string>
+    <string name="user_not_found">用户不存在</string>
+    <string name="no_users">无用户。</string>
+    <string name="all_users_prefix">所有用户:</string>
+    <string name="user_label">用户:</string>
+</resources>

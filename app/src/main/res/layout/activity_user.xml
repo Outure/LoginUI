@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background"
+    android:fitsSystemWindows="true"
+    tools:context=".UserActivity">
+
+    <!-- 顶部区域：应用栏 + 搜索框 + 统计 + 排序 -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+        android:fitsSystemWindows="true"
+        android:paddingTop="16dp">
+
+        <!-- 工具栏（标题） -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:titleTextColor="@color/black"
+            app:title="我的日记" />
+
+        <!-- 搜索框：支持开始图标 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:hint="搜索日记..."
+            app:startIconDrawable="@drawable/ic_search">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_search"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 日记条数统计：右对齐显示 -->
+        <TextView
+            android:id="@+id/tv_note_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="共0条日记"
+            android:textSize="12sp"
+            android:textColor="#666666"
+            android:gravity="end" />
+
+        <!-- 排序ChipGroup（横向滚动，四种排序方式） -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_sort"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+
+                <!-- 排序选项1：按日期从新到旧 -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_sort_newest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:text="从新到旧"
+                    android:checked="true"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    app:chipStartPadding="10dp"
+                    app:textStartPadding="6dp"
+                    app:iconStartPadding="6dp"
+                    app:chipMinHeight="36dp"
+                    app:checkedIconVisible="true"
+                    app:checkedIconSize="18dp" />
+
+                <!-- 排序选项2：按日期从旧到新 -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_sort_oldest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:text="从旧到新"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    app:chipStartPadding="10dp"
+                    app:textStartPadding="6dp"
+                    app:iconStartPadding="6dp"
+                    app:chipMinHeight="36dp"
+                    app:checkedIconVisible="true"
+                    app:checkedIconSize="18dp" />
+
+                <!-- 排序选项3：按内容长度从长到短 -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_sort_longest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:text="内容最长"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    app:chipStartPadding="10dp"
+                    app:textStartPadding="6dp"
+                    app:iconStartPadding="6dp"
+                    app:chipMinHeight="36dp"
+                    app:checkedIconVisible="true"
+                    app:checkedIconSize="18dp" />
+
+                <!-- 排序选项4：按内容长度从短到长 -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_sort_shortest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:text="内容最短"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    app:chipStartPadding="10dp"
+                    app:textStartPadding="6dp"
+                    app:iconStartPadding="6dp"
+                    app:chipMinHeight="36dp"
+                    app:checkedIconVisible="true"
+                    app:checkedIconSize="18dp" />
+
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- 内容区：下拉刷新 + 列表 + 空态视图 -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- 日记列表 -->
+            <ListView
+                android:id="@+id/lv_notes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="8dp"
+                android:clipToPadding="false"
+                android:paddingTop="8dp"
+                android:paddingBottom="80dp" />
+
+            <!-- 空态视图：作为ListView的EmptyView -->
+            <LinearLayout
+                android:id="@+id/empty_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:alpha="0.6"
+                    android:src="@drawable/ic_search" />
+
+                <!-- 空态提示文案 -->
+                <TextView
+                    android:id="@+id/tv_empty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="没有日记，点击右下角新建"
+                    android:textColor="#999999" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- 扩展添加按钮（新建日记） -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fab_add_note"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="新建日记"
+        app:icon="@drawable/ic_add"
+        app:layout_anchorGravity="bottom|end"
+        app:layout_anchor="@id/swipe_refresh" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

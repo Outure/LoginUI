@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background">
+
+    <!-- Top bar: back button (left), centered title, save (right) -->
+    <RelativeLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_marginTop="38dp"
+        android:layout_height="56dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:layout_alignParentTop="true">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/back" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/btn_back"
+            android:layout_toStartOf="@id/btn_save"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="@string/font_settings_title"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:ellipsize="end"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/btn_save"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:text="@string/save"
+            android:textSize="20sp"
+            android:padding="8dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </RelativeLayout>
+
+    <!-- Content below top bar -->
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_below="@id/top_bar"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tv_size_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/font_size_label"
+            android:textSize="20sp"
+            android:layout_marginTop="8dp" />
+
+        <!-- SeekBar container so marker can be positioned relative to it -->
+        <FrameLayout
+            android:id="@+id/seek_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <SeekBar
+                android:id="@+id/seek_font_size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/marker_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/marker_small"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:tag="no_scale"
+                android:layout_weight="1"
+                android:gravity="start|center_vertical"
+                android:text="@string/small_label"
+                android:background="@android:color/transparent"
+                android:textSize="15sp"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:clickable="true"
+                android:focusable="false" />
+
+            <TextView
+                android:id="@+id/standard_marker"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:tag="no_scale"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/standard_label"
+                android:background="@android:color/transparent"
+                android:textSize="18sp"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:clickable="true"
+                android:focusable="false" />
+
+            <TextView
+                android:id="@+id/marker_large"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:tag="no_scale"
+                android:layout_weight="1"
+                android:gravity="end|center_vertical"
+                android:text="@string/large_label"
+                android:background="@android:color/transparent"
+                android:textSize="21sp"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:clickable="true"
+                android:focusable="false" />
+
+        </LinearLayout>
+
+        <!-- Font color selection -->
+        <TextView
+            android:id="@+id/tv_color_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/font_color_label"
+            android:textSize="20sp" />
+
+        <LinearLayout
+            android:id="@+id/color_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:text="R"
+                    android:textSize="16sp" />
+                <SeekBar
+                    android:id="@+id/seek_r"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="255" />
+                <TextView
+                    android:id="@+id/tv_r_value"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:text="G"
+                    android:textSize="16sp" />
+                <SeekBar
+                    android:id="@+id/seek_g"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="255" />
+                <TextView
+                    android:id="@+id/tv_g_value"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:text="B"
+                    android:textSize="16sp" />
+                <SeekBar
+                    android:id="@+id/seek_b"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:max="255" />
+                <TextView
+                    android:id="@+id/tv_b_value"
+                    android:layout_width="40dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Reset color button (pink) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp">
+
+                <Button
+                    android:id="@+id/btn_reset_color"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:tag="no_scale"
+                    android:text="重置"
+                    android:textColor="#FFFFFFFF"
+                    android:backgroundTint="#FFFF69B4"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="@string/font_preview_text"
+            android:tag="no_scale"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp" />
+
+    </LinearLayout>
+
+</RelativeLayout>
